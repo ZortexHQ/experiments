@@ -1,0 +1,140 @@
+{
+  "dataset": "scikit-learn load_digits (8x8), features /16",
+  "seed": 1709,
+  "train_n": 1347,
+  "test_n": 450,
+  "stratified_test_fraction": 0.25,
+  "architecture": "64-128-64-10 ReLU MLP",
+  "epochs": 45,
+  "train_epsilon_linf": 0.16,
+  "pgd_train_steps": 4,
+  "pgd_test_steps": 20,
+  "pgd_test_restarts": 2,
+  "attacks": "untargeted white-box; cross-entropy on true label",
+  "accuracy_denominator": 450,
+  "training_wall_seconds": {
+    "standard": 0.397,
+    "pgd_trained": 1.389
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "device": "cpu"
+  },
+  "results": [
+    {
+      "model": "standard",
+      "attack": "clean",
+      "epsilon": 0.0,
+      "correct": 437,
+      "total": 450,
+      "accuracy": 0.971111
+    },
+    {
+      "model": "standard",
+      "attack": "fgsm",
+      "epsilon": 0.08,
+      "correct": 241,
+      "total": 450,
+      "accuracy": 0.535556
+    },
+    {
+      "model": "standard",
+      "attack": "pgd",
+      "epsilon": 0.08,
+      "correct": 226,
+      "total": 450,
+      "accuracy": 0.502222
+    },
+    {
+      "model": "standard",
+      "attack": "fgsm",
+      "epsilon": 0.16,
+      "correct": 19,
+      "total": 450,
+      "accuracy": 0.042222
+    },
+    {
+      "model": "standard",
+      "attack": "pgd",
+      "epsilon": 0.16,
+      "correct": 8,
+      "total": 450,
+      "accuracy": 0.017778
+    },
+    {
+      "model": "standard",
+      "attack": "fgsm",
+      "epsilon": 0.24,
+      "correct": 0,
+      "total": 450,
+      "accuracy": 0.0
+    },
+    {
+      "model": "standard",
+      "attack": "pgd",
+      "epsilon": 0.24,
+      "correct": 0,
+      "total": 450,
+      "accuracy": 0.0
+    },
+    {
+      "model": "pgd_trained",
+      "attack": "clean",
+      "epsilon": 0.0,
+      "correct": 433,
+      "total": 450,
+      "accuracy": 0.962222
+    },
+    {
+      "model": "pgd_trained",
+      "attack": "fgsm",
+      "epsilon": 0.08,
+      "correct": 386,
+      "total": 450,
+      "accuracy": 0.857778
+    },
+    {
+      "model": "pgd_trained",
+      "attack": "pgd",
+      "epsilon": 0.08,
+      "correct": 383,
+      "total": 450,
+      "accuracy": 0.851111
+    },
+    {
+      "model": "pgd_trained",
+      "attack": "fgsm",
+      "epsilon": 0.16,
+      "correct": 274,
+      "total": 450,
+      "accuracy": 0.608889
+    },
+    {
+      "model": "pgd_trained",
+      "attack": "pgd",
+      "epsilon": 0.16,
+      "correct": 252,
+      "total": 450,
+      "accuracy": 0.56
+    },
+    {
+      "model": "pgd_trained",
+      "attack": "fgsm",
+      "epsilon": 0.24,
+      "correct": 118,
+      "total": 450,
+      "accuracy": 0.262222
+    },
+    {
+      "model": "pgd_trained",
+      "attack": "pgd",
+      "epsilon": 0.24,
+      "correct": 52,
+      "total": 450,
+      "accuracy": 0.115556
+    }
+  ]
+}

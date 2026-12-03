@@ -1,0 +1,15 @@
+model,attack,epsilon,correct,total,accuracy
+standard,clean,0.0,437,450,0.971111
+standard,fgsm,0.08,241,450,0.535556
+standard,pgd,0.08,226,450,0.502222
+standard,fgsm,0.16,19,450,0.042222
+standard,pgd,0.16,8,450,0.017778
+standard,fgsm,0.24,0,450,0.0
+standard,pgd,0.24,0,450,0.0
+pgd_trained,clean,0.0,433,450,0.962222
+pgd_trained,fgsm,0.08,386,450,0.857778
+pgd_trained,pgd,0.08,383,450,0.851111
+pgd_trained,fgsm,0.16,274,450,0.608889
+pgd_trained,pgd,0.16,252,450,0.56
+pgd_trained,fgsm,0.24,118,450,0.262222
+pgd_trained,pgd,0.24,52,450,0.115556

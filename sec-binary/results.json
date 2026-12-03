@@ -1,0 +1,78 @@
+{
+  "dataset": "scikit-learn load_digits (8x8), features /16",
+  "seed": 2609,
+  "train_n": 1347,
+  "test_n": 450,
+  "epochs": 80,
+  "batch_size": 128,
+  "architecture": "64\u2192256\u2192256\u219210, BatchNorm between layers; ReLU for float baseline, sign before binary middle",
+  "binary_scope": "256x256 middle weights and their input activations after BN1 only; first and last layers remain fp32",
+  "binarizer": "sign(x), zero becomes +1; STE passes gradient for |x|<=1",
+  "binary_operation": "float32 F.linear on sign-valued tensors (no bitwise kernel)",
+  "storage_definition": "sum of state tensor payloads with the middle weights 1 bit; excludes metadata/alignment/runtime/other quantization and does not describe a built model file",
+  "speed_definition": "CPU forward-only, no data loading/preprocessing, torch inference_mode, median of 10 groups of 200 iterations; same host",
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "device": "CPU",
+    "threads": 2
+  },
+  "models": {
+    "full_precision": {
+      "correct": 443,
+      "test_n": 450,
+      "accuracy": 0.984444,
+      "train_seconds": 1.17,
+      "size": {
+        "checkpoint_bytes_torch_float_shadow": 353331,
+        "state_payload_bytes_float": 348216,
+        "hypothetical_packed_payload_bytes": 348216,
+        "quantized_matrix_parameters": 0,
+        "total_trainable_parameters": 86026
+      },
+      "forward_batch_1": {
+        "median_ms": 0.03954,
+        "min_ms": 0.03939,
+        "max_ms": 0.04089,
+        "groups": 10,
+        "forwards_per_group": 200
+      },
+      "forward_batch_128": {
+        "median_ms": 0.26214,
+        "min_ms": 0.21543,
+        "max_ms": 0.31836,
+        "groups": 10,
+        "forwards_per_group": 200
+      }
+    },
+    "partial_binary": {
+      "correct": 442,
+      "test_n": 450,
+      "accuracy": 0.982222,
+      "train_seconds": 2.284,
+      "size": {
+        "checkpoint_bytes_torch_float_shadow": 353331,
+        "state_payload_bytes_float": 348216,
+        "hypothetical_packed_payload_bytes": 94264,
+        "quantized_matrix_parameters": 65536,
+        "total_trainable_parameters": 86026
+      },
+      "forward_batch_1": {
+        "median_ms": 0.1599,
+        "min_ms": 0.15372,
+        "max_ms": 0.17826,
+        "groups": 10,
+        "forwards_per_group": 200
+      },
+      "forward_batch_128": {
+        "median_ms": 0.83814,
+        "min_ms": 0.81789,
+        "max_ms": 0.8583,
+        "groups": 10,
+        "forwards_per_group": 200
+      }
+    }
+  }
+}
